@@ -3,6 +3,7 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import joblib
+from pathlib import Path
 import plotly.express as px
 
 from sklearn.metrics import (
@@ -37,7 +38,8 @@ st.caption("Using Machine Learning and Generative AI")
 
 @st.cache_resource
 def load_model():
-    return joblib.load("fraud_model.pkl")
+    model_path = Path(__file__).resolve().parent / "models" / "fraud_model.pkl"
+    return joblib.load(model_path)
 
 
 saved = load_model()
