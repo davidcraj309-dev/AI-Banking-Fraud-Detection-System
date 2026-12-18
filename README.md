@@ -1,7 +1,12 @@
-[README.md](https://github.com/user-attachments/files/36534853/README.md)
 # AI-Powered Banking Fraud Detection & Investigation System
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Scikit--learn-F7931E) ![GenAI](https://img.shields.io/badge/Generative%20AI-OpenAI-412991) ![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-FF4B4B)
+
+## Live Demo
+
+[![Launch Application](https://img.shields.io/badge/Live%20Demo-Launch%20Application-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](YOUR_STREAMLIT_URL)
+
+## Project Overview
 
 An end-to-end FinTech portfolio project combining **Machine Learning, Generative AI and interactive analytics** to identify suspicious banking transactions, prioritize fraud risks and assist human investigators with structured AI-generated reports.
 
