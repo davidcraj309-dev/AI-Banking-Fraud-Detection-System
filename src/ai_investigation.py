@@ -3,26 +3,51 @@ import streamlit as st
 
 from openai import OpenAI
 from dotenv import load_dotenv
+from streamlit.errors import StreamlitSecretNotFoundError
 
 load_dotenv()
 
 
+# 1. Load Configuration
+
+def get_config(name, default=None):
+
+    value = os.getenv(name)
+
+    if not value:
+        try:
+            value = st.secrets.get(name)
+        except StreamlitSecretNotFoundError:
+            value = None
+
+    return value or default
+
+
+# 2. Generate Investigation Report
+
 def generate_investigation_report(transaction, threshold):
 
-    # Step 1: Load API Key
+    # Load OpenAI API Key
 
-    api_key = os.getenv("OPENAI_API_KEY")
-
-    if not api_key:
-        api_key = st.secrets.get("OPENAI_API_KEY")
+    api_key = get_config("OPENAI_API_KEY")
 
     if not api_key:
-        raise ValueError("OpenAI API key is missing.")
+        raise ValueError(
+            "OPENAI_API_KEY is missing. "
+            "Add it to Streamlit Secrets or your .env file."
+        )
 
-    client = OpenAI(api_key=api_key)
+    client = OpenAI(api_key=api_key.strip())
+
+    model_name = get_config(
+        "OPENAI_MODEL",
+        "gpt-4.1-mini"
+    )
+
+    threshold = float(threshold)
 
 
-    # Step 2: Prompt Engineering
+    # 3. Prompt Engineering
 
     prompt = f"""
     You are a banking fraud investigation assistant.
@@ -53,15 +78,15 @@ def generate_investigation_report(transaction, threshold):
     """
 
 
-    # Step 3: Generate AI Report
+    # 4. Generate AI Report
 
     response = client.responses.create(
-        model=os.getenv("OPENAI_MODEL") or "gpt-4.1-mini",
+        model=model_name,
         input=prompt,
         store=False
     )
 
 
-    # Step 4: Return Generated Report
+    # 5. Return Generated Report
 
     return response.output_text
