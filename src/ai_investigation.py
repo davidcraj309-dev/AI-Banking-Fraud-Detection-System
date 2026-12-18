@@ -1,5 +1,5 @@
-
 import os
+import streamlit as st
 
 from openai import OpenAI
 from dotenv import load_dotenv
@@ -9,9 +9,17 @@ load_dotenv()
 
 def generate_investigation_report(transaction, threshold):
 
-    # Step 1: Initialize OpenAI Client
+    # Step 1: Load API Key
 
-    client = OpenAI()
+    api_key = os.getenv("OPENAI_API_KEY")
+
+    if not api_key:
+        api_key = st.secrets.get("OPENAI_API_KEY")
+
+    if not api_key:
+        raise ValueError("OpenAI API key is missing.")
+
+    client = OpenAI(api_key=api_key)
 
 
     # Step 2: Prompt Engineering
@@ -45,7 +53,7 @@ def generate_investigation_report(transaction, threshold):
     """
 
 
-    # Step 3: Send Prompt to OpenAI
+    # Step 3: Generate AI Report
 
     response = client.responses.create(
         model=os.getenv("OPENAI_MODEL") or "gpt-4.1-mini",
