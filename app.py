@@ -694,6 +694,10 @@ with dashboard:
                         "text": report_text
                     }
 
+                except ValueError as e:
+                    st.session_state.pop("report", None)
+                    st.error(f"Configuration error: {e}")
+
                 except Exception as e:
                     st.session_state.pop("report", None)
                     error_type = type(e).__name__
