@@ -694,12 +694,11 @@ with dashboard:
                         "text": report_text
                     }
 
-                except Exception:
-
-                    st.error(
-                        "Report generation failed. "
-                        "Check your OpenAI API configuration."
-                    )
+                except Exception as e:
+                    st.session_state.pop("report", None)
+                    error_type = type(e).__name__
+                    st.error(f"Report generation failed: {error_type}")
+                    print(f"Investigation error: {error_type}")
 
             # Display Generated Report
 
